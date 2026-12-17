@@ -1,0 +1,165 @@
+import { SkillChallenge } from '../types/orientation';
+
+export const SKILL_CHALLENGES: SkillChallenge[] = [
+  {
+    id: 'challenge-informatique',
+    domain: 'Informatique',
+    title: 'Concevoir ta première mini-page de présentation HTML/CSS',
+    durationLabel: '30 à 45 min',
+    objective: 'Comprendre comment une page web est structurée (titre, texte, bouton, mise en page simple) sans avoir besoin d’être déjà développeur.',
+    explanation:
+      'Tout site internet repose sur trois briques simples : le HTML pour le contenu, le CSS pour les couleurs et la mise en page, et parfois JavaScript pour l’interactivité.',
+    steps: [
+      'Ouvre un éditeur simple (Bloc-notes, CodePen ou JSFiddle gratuit en ligne sans compte obligatoire).',
+      'Écris une structure de base avec un titre <h1>, un court paragraphe <p> qui présente un projet ou une passion, et une liste <ul> de 3 centres d’intérêt.',
+      'Ajoute quelques règles CSS (couleur de fond douce, police lisible, marge autour du texte et un bouton stylisé).',
+      'Teste l’affichage sur ton écran et réduis la fenêtre pour vérifier que le texte reste lisible sur téléphone.',
+    ],
+    materials: ['Un ordinateur ou téléphone avec navigateur internet', 'Bloc-notes ou éditeur gratuit en ligne (ex. CodePen)'],
+    expectedResult: 'Une petite page claire qui s’affiche proprement sur écran large et sur mobile, dont tu comprends chaque balise.',
+    selfEvaluationQuestions: [
+      'Je sais expliquer la différence entre HTML (structure) et CSS (mise en forme).',
+      'J’ai testé et ajusté ma page pour qu’elle reste lisible et sans texte coupé.',
+    ],
+    skillEarned: 'Bases de structuration web & logique numérique',
+    relatedCareerIds: ['developpeur-web', 'developpeur-jeux-video', 'data-analyst', 'designer-ux-ui'],
+  },
+  {
+    id: 'challenge-design',
+    domain: 'Design',
+    title: 'Imaginer une affiche claire et une identité visuelle pour un événement jeune',
+    durationLabel: '30 à 45 min',
+    objective: 'Apprendre à hiérarchiser l’information et choisir 2 couleurs + 1 typographie cohérente pour qu’un message soit compris en 3 secondes.',
+    explanation:
+      'Un bon graphiste ou designer UX ne met pas plein d’effets partout : il guide l’œil vers l’info essentielle (Quoi ? Quand ? Où ? Pour qui ?).',
+    steps: [
+      'Choisis un thème concret (tournoi sportif, atelier de quartier, expo photo du lycée ou lancement d’une asso).',
+      'Sur papier ou outil gratuit (Canva, Figma, Penpot), fixe une palette sobre : 1 couleur dominante neutre + 1 couleur d’accent.',
+      'Place le titre en gros, la date et le lieu clairement lisibles en dessous, et laisse au moins 30 % d’espace vide.',
+      'Montre ton affiche 5 secondes à quelqu’un et demande-lui ce qu’il a retenu sans l’aider.',
+    ],
+    materials: ['Feuille blanche et feutres, ou outil gratuit (Figma / Canva / Penpot)'],
+    expectedResult: 'Une affiche équilibrée dont un lecteur retient le sujet, la date et le lieu en moins de 5 secondes.',
+    selfEvaluationQuestions: [
+      'J’ai limité ma palette à 2 couleurs principales et hiérarchisé les tailles de texte.',
+      'Une personne extérieure a compris le message principal dès le premier regard.',
+    ],
+    skillEarned: 'Hiérarchie visuelle & communication graphique',
+    relatedCareerIds: ['graphiste', 'designer-ux-ui', 'charge-communication', 'community-manager', 'architecte'],
+  },
+  {
+    id: 'challenge-mecanique',
+    domain: 'Mécanique',
+    title: 'Comprendre un diagnostic technique et identifier les organes clés d’un véhicule',
+    durationLabel: '25 à 35 min',
+    objective: 'Découvrir la démarche logique d’un technicien ou mécanicien : observer un symptôme, écarter les fausses pistes et identifier l’organe concerné.',
+    explanation:
+      'En mécanique ou maintenance industrielle, on ne change pas des pièces au hasard : on suit une chaîne de contrôle (énergie, mouvement, capteurs, sécurité).',
+    steps: [
+      'Prends un vélo, une trottinette ou observe le manuel d’entretien d’une voiture/machine.',
+      'Liste 5 points de contrôle de sécurité avant usage (freins, pression/état des pneus, éclairage, niveau ou serrage, bruit anormal).',
+      'Sur un scénario simple (« le freinage grince et perd en efficacité » ou « la roue ne tourne pas librement »), note 3 causes possibles classées de la plus simple à la plus complexe.',
+      'Explique à voix haute quelles vérifications visuelles faire avant d’utiliser un outil.',
+    ],
+    materials: ['Un vélo/équipement réel à observer ou un schéma technique libre sur Onisep/YouTube', 'Carnet de notes'],
+    expectedResult: 'Une fiche de contrôle en 5 points et un arbre de diagnostic logique face à une panne courante.',
+    selfEvaluationQuestions: [
+      'Je sais distinguer un contrôle préventif d’une réparation corrective.',
+      'J’ai formulé au moins 3 hypothèses logiques face à un symptôme mécanique.',
+    ],
+    skillEarned: 'Démarche de diagnostic & culture sécurité technique',
+    relatedCareerIds: ['mecanicien-auto', 'technicien-maintenance', 'electricien', 'conducteur-train', 'pilote-drone'],
+  },
+  {
+    id: 'challenge-commerce',
+    domain: 'Commerce',
+    title: 'Construire un argumentaire honnête et simuler une écoute client',
+    durationLabel: '25 min',
+    objective: 'Apprendre que bien vendre ou conseiller, c’est d’abord poser les bonnes questions pour comprendre le vrai besoin de la personne.',
+    explanation:
+      'La méthode simple CAP (Caractéristique → Avantage → Preuve) aide à présenter un produit ou un service sans forcer la main.',
+    steps: [
+      'Choisis un objet réel que tu connais bien (sac à dos, casque audio, paire de baskets, vélo ou forfait voyage).',
+      'Prépare 3 questions ouvertes à poser à un client pour connaître son budget et son usage quotidien.',
+      'Rédige 3 phrases selon le modèle : Caractéristique (« il pèse 500 g ») → Avantage (« il ne fait pas mal au dos dans les transports ») → Preuve concrète.',
+      'Joue la scène en 3 minutes avec un proche (écoute d’abord, conseil ensuite, réponse calme à une objection sur le prix).',
+    ],
+    materials: ['Un objet du quotidien', 'Un binôme (ami ou parent) pour simuler l’échange 3 min'],
+    expectedResult: 'Un mini-script de conseil client respectueux et adapté à deux profils d’acheteurs différents.',
+    selfEvaluationQuestions: [
+      'J’ai posé des questions sur le besoin réel avant de proposer le produit.',
+      'J’ai formulé au moins 2 arguments clairs Caractéristique → Avantage → Preuve.',
+    ],
+    skillEarned: 'Écoute active & argumentation commerciale',
+    relatedCareerIds: ['vendeur-magasin', 'agent-immobilier', 'agent-voyage', 'entrepreneur'],
+  },
+  {
+    id: 'challenge-sante',
+    domain: 'Santé',
+    title: 'Pratiquer l’accueil bienveillant et la communication rassurante en situation de soin',
+    durationLabel: '25 min',
+    objective: 'Découvrir comment les professionnels du soin et du social utilisent la posture, le regard et des mots simples pour apaiser le stress.',
+    explanation:
+      'Dans les métiers du soin, du handicap ou de la petite enfance, la qualité technique va toujours avec la manière d’expliquer ce que l’on va faire.',
+    steps: [
+      'Imagine une personne inquiète à l’accueil d’un cabinet, d’une crèche ou d’un hôpital (ex. un enfant qui a peur d’un examen ou un proche désorienté).',
+      'Note les 4 réflexes clés : se mettre à hauteur de la personne, utiliser un ton calme, annoncer chaque geste avant de le faire, reformuler pour vérifier qu’elle a compris.',
+      'Rédige un court dialogue réaliste de 6 répliques montrant comment tu rassures sans minimiser son émotion.',
+      'Identifie aussi la limite de ton rôle (quand passer le relais à un médecin, un infirmier ou un cadre).',
+    ],
+    materials: ['Feuille et stylo ou éditeur de texte'],
+    expectedResult: 'Un scénario d’accueil structuré intégrant empathie, clarté et respect du cadre professionnel.',
+    selfEvaluationQuestions: [
+      'J’ai pris soin d’expliquer les étapes avec des mots simples et sans jugement.',
+      'J’ai identifié à quel moment passer le relais à un autre professionnel.',
+    ],
+    skillEarned: 'Communication bienveillante & posture d’accompagnement',
+    relatedCareerIds: ['infirmier', 'aide-soignant', 'auxiliaire-puericulture', 'kinesitherapeute', 'educateur-specialise', 'assistant-social'],
+  },
+  {
+    id: 'challenge-environnement',
+    domain: 'Environnement',
+    title: 'Monter un mini-plan concret de réduction des déchets ou d’économie d’énergie',
+    durationLabel: '30 à 40 min',
+    objective: 'Passer d’une intention écologique générale à un diagnostic chiffré et réalisable dans ton lycée, ta maison ou ton club.',
+    explanation:
+      'Un technicien en énergies renouvelables ou un ingénieur environnement mesure d’abord la situation actuelle (eau, kWh, kg de déchets) avant de proposer des actions réalistes.',
+    steps: [
+      'Choisis un lieu précis (ta chambre/logement, une salle de classe ou ton club sportif).',
+      'Relève 3 sources mesurables de gaspillage (lumières/veilles restées allumées, emballages jetables, eau ou chauffage mal réglé).',
+      'Propose 3 actions chiffrées faciles à appliquer dès cette semaine, en estimant le coût (0 € ou petit matériel) et le gain attendu.',
+      'Présente ton mini-plan en 4 lignes comme si tu voulais convaincre un proviseur ou ta famille.',
+    ],
+    materials: ['Un carnet d’observation', '10 minutes d’observation du lieu choisi'],
+    expectedResult: 'Un audit miniature en 3 constats + 3 solutions concrètes et mesurables.',
+    selfEvaluationQuestions: [
+      'Mon diagnostic s’appuie sur des observations concrètes et mesurables (pas seulement des généralités).',
+      'Mes solutions sont réalistes et applicables sans budget irréaliste.',
+    ],
+    skillEarned: 'Diagnostic environnemental & gestion de projet durable',
+    relatedCareerIds: ['technicien-energies-renouvelables', 'ingenieur-environnement', 'jardinier-paysagiste', 'architecte'],
+  },
+  {
+    id: 'challenge-enseignement',
+    domain: 'Enseignement',
+    title: 'Préparer et transmettre une mini-leçon de 5 minutes sur un sujet que tu maîtrises',
+    durationLabel: '30 min',
+    objective: 'Découvrir les mécanismes de la pédagogie : partir de ce que l’autre sait déjà, illustrer avec un exemple concret et vérifier qu’il a compris.',
+    explanation:
+      'Expliquer clairement est indispensable pour devenir professeur, éducateur, animateur, manager ou tuteur d’apprenti.',
+    steps: [
+      'Choisis une notion simple que tu connais bien (une règle d’anglais, un calcul de pourcentage, une astuce de cuisine ou une règle d’un sport).',
+      'Découpe ton explication en 3 blocs de 1 minute 30 : 1) Pourquoi c’est utile, 2) Un exemple visuel simple, 3) Un mini-exercice pratique.',
+      'Présente cette mini-leçon de 5 minutes à un camarade, un frère/une sœur ou un parent.',
+      'Demande-lui de réexpliquer la règle avec ses propres mots pour repérer ce qui était clair ou flou.',
+    ],
+    materials: ['Une feuille pour structurer tes 3 étapes', '5 minutes avec un proche'],
+    expectedResult: 'Une fiche pédagogique courte + un retour réel d’une personne qui a réussi le mini-exercice.',
+    selfEvaluationQuestions: [
+      'J’ai utilisé au moins un exemple concret adapté à la personne en face de moi.',
+      'J’ai vérifié sa compréhension autrement qu’en demandant simplement « C’est bon ? ».',
+    ],
+    skillEarned: 'Pédagogie active & vulgarisation claire',
+    relatedCareerIds: ['professeur', 'educateur-specialise', 'ressources-humaines', 'journaliste'],
+  },
+];
