@@ -1,6 +1,6 @@
 # CapAvenir — Compagnon d’orientation (14–25 ans, France)
 
-Application d’orientation professionnelle, de découverte des formations en France et de passage à l’action (questionnaire RIASEC en 36 questions, 64 fiches métiers, simulateur de parcours, défi des 30 jours, rencontre pro, atelier CV et Coach IA).
+Application d’orientation professionnelle, de découverte des formations en France et de passage à l’action (questionnaire RIASEC en 36 questions, 250 fiches métiers, simulateur de parcours, défi des 30 jours, rencontre pro, atelier CV et Coach IA).
 
 ## Architecture IA modulaire & préparation BYOK
 
