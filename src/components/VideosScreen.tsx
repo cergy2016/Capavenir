@@ -22,6 +22,7 @@ const SECTOR_ORDER = [
 export function VideosScreen({ onStartQuiz }: VideosScreenProps) {
   const [search, setSearch] = useState('');
   const [selectedSector, setSelectedSector] = useState<string>('ALL');
+  const [visibleCount, setVisibleCount] = useState(36);
 
   const careerEntries = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -45,18 +46,21 @@ export function VideosScreen({ onStartQuiz }: VideosScreenProps) {
       });
   }, [search, selectedSector]);
 
+  const displayedEntries = careerEntries.slice(0, visibleCount);
+  const remainingCount = Math.max(0, careerEntries.length - displayedEntries.length);
+
   const groupedBySector = useMemo(() => {
     const groups = new Map<string, typeof careerEntries>();
     for (const sector of SECTOR_ORDER) {
       groups.set(sector, []);
     }
-    for (const entry of careerEntries) {
+    for (const entry of displayedEntries) {
       const list = groups.get(entry.sectorLabel) ?? [];
       list.push(entry);
       groups.set(entry.sectorLabel, list);
     }
     return Array.from(groups.entries()).filter(([, items]) => items.length > 0);
-  }, [careerEntries]);
+  }, [displayedEntries]);
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
@@ -152,7 +156,10 @@ export function VideosScreen({ onStartQuiz }: VideosScreenProps) {
               id="video-career-search"
               type="search"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setVisibleCount(36);
+              }}
               placeholder="Rechercher un métier (ex. infirmier, boulanger, avocat, drone…)"
               className="w-full min-h-[44px] pl-10 pr-4 py-2 text-sm bg-[#F7F8FA] border border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
             />
@@ -167,7 +174,10 @@ export function VideosScreen({ onStartQuiz }: VideosScreenProps) {
               type="button"
               role="tab"
               aria-selected={selectedSector === 'ALL'}
-              onClick={() => setSelectedSector('ALL')}
+              onClick={() => {
+                setSelectedSector('ALL');
+                setVisibleCount(36);
+              }}
               className={`min-h-[38px] px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-xl border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 selectedSector === 'ALL'
                   ? 'bg-blue-50 border-[#2563EB] text-[#1D4ED8] font-semibold'
@@ -182,7 +192,10 @@ export function VideosScreen({ onStartQuiz }: VideosScreenProps) {
                 type="button"
                 role="tab"
                 aria-selected={selectedSector === sector}
-                onClick={() => setSelectedSector(sector)}
+                onClick={() => {
+                  setSelectedSector(sector);
+                  setVisibleCount(36);
+                }}
                 className={`min-h-[38px] px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-xl border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   selectedSector === sector
                     ? 'bg-blue-50 border-[#2563EB] text-[#1D4ED8] font-semibold'
@@ -252,6 +265,26 @@ export function VideosScreen({ onStartQuiz }: VideosScreenProps) {
                 </div>
               </div>
             ))}
+
+            {remainingCount > 0 && (
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + 36)}
+                  className="min-h-[44px] px-5 py-2.5 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-xl transition-colors cursor-pointer"
+                >
+                  Afficher {Math.min(36, remainingCount)} métiers suivants ({displayedEntries.length}{' '}
+                  / {careerEntries.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(careerEntries.length)}
+                  className="min-h-[44px] px-4 py-2.5 text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl transition-colors cursor-pointer"
+                >
+                  Tout afficher ({careerEntries.length})
+                </button>
+              </div>
+            )}
           </div>
         )}
       </section>

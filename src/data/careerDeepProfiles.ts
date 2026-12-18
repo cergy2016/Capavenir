@@ -139,22 +139,49 @@ export function getCareerDeepProfile(career: Career): CareerDeepProfile {
     },
   ];
 
+  const cleanSkills = career.requiredSkills?.filter((s) => s.trim().length > 0);
+  const cleanQualities = career.personalQualities?.filter((q) => q.trim().length > 0);
+  const cleanAdvantages = career.advantages?.filter((a) => a.trim().length > 0);
+  const cleanDifficulties = career.constraintsList?.filter((d) => d.trim().length > 0);
+  const cleanEnv =
+    career.workEnvironment && career.workEnvironment.length > 0
+      ? career.workEnvironment.join(' · ')
+      : undefined;
+  const cleanSlots =
+    career.typicalDaySlots && career.typicalDaySlots.length === 3
+      ? career.typicalDaySlots
+      : undefined;
+  const cleanEvolution =
+    career.employment?.careerProgression && career.employment.careerProgression.length > 0
+      ? career.employment.careerProgression
+      : undefined;
+
+  const grossNote = career.grossSalary
+    ? ` Brut indicatif : ${career.grossSalary.beginner} (débutant) à ${career.grossSalary.experienced} (expérimenté).`
+    : '';
+
   return {
     typicalDayTitle: `Une journée dans la peau de : ${career.name} (exemple concret de journée type)`,
-    typicalDaySlots: override?.typicalDaySlots ?? defaultSlots,
+    typicalDaySlots: override?.typicalDaySlots ?? cleanSlots ?? defaultSlots,
     toolsUsed: override?.toolsUsed ?? defaultToolsByDigital[career.constraints.digitalLevel],
-    workEnvironment: override?.workEnvironment ?? defaultEnv,
-    qualitiesNeeded: override?.qualitiesNeeded ?? defaultQualities,
-    technicalSkills: override?.technicalSkills ?? defaultTechnicalSkills,
-    advantages: override?.advantages ?? defaultAdvantages,
-    difficulties: override?.difficulties ?? defaultDifficulties,
+    workEnvironment: override?.workEnvironment ?? cleanEnv ?? defaultEnv,
+    qualitiesNeeded: override?.qualitiesNeeded ?? cleanQualities ?? defaultQualities,
+    technicalSkills: override?.technicalSkills ?? cleanSkills ?? defaultTechnicalSkills,
+    advantages:
+      override?.advantages ??
+      (cleanAdvantages && cleanAdvantages.length >= 2 ? cleanAdvantages : defaultAdvantages),
+    difficulties:
+      override?.difficulties ??
+      (cleanDifficulties && cleanDifficulties.length >= 2 ? cleanDifficulties : defaultDifficulties),
     physicalAndScheduleConstraints: override?.physicalAndScheduleConstraints ?? defaultConstraints,
-    evolutionPaths: override?.evolutionPaths ?? [
-      `Spécialisation technique ou sectorielle au bout de 2 à 5 ans d’expérience.`,
-      `Évolution vers la coordination d’équipe, le tutorat d’apprentis ou le conseil.`,
-      `Possibilité de passerelle vers : ${career.alternatives.join(', ')}.`,
-    ],
-    salarySourceNote: `Fourchette indicative : ${career.salaryRange.label}. Repères France Travail / Onisep / DARES (données 2024–2025, variables selon région, taille de structure et expérience).`,
+    evolutionPaths:
+      override?.evolutionPaths ??
+      cleanEvolution ?? [
+        `Spécialisation technique ou sectorielle au bout de 2 à 5 ans d’expérience.`,
+        `Évolution vers la coordination d’équipe, le tutorat d’apprentis ou le conseil.`,
+        `Possibilité de passerelle vers : ${career.alternatives.join(', ')}.`,
+      ],
+    salarySourceNote: `Fourchette indicative : ${career.salaryRange.label}.${grossNote} Repères France Travail / Onisep / DARES (données 2024–2025, variables selon région, taille de structure et expérience).`,
     employmentOutlookNote: career.outlook,
   };
 }

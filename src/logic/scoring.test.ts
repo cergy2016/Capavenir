@@ -40,8 +40,8 @@ test('le questionnaire contient exactement 36 questions bien réparties', () => 
   }
 });
 
-test('la base de métiers contient au minimum les 64 métiers attendus', () => {
-  assert.ok(CAREERS.length >= 64, `Attendu au moins 64 métiers, reçu ${CAREERS.length}`);
+test('la base de métiers contient exactement les 250 métiers attendus (dont les 64 historiques)', () => {
+  assert.equal(CAREERS.length, 250, `Attendu exactement 250 métiers, reçu ${CAREERS.length}`);
   const ids = new Set(CAREERS.map((c) => c.id));
   assert.equal(ids.size, CAREERS.length);
 

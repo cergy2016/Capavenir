@@ -1,3 +1,6 @@
+import { CAREERS } from './careers';
+import { CareerCategoryId } from '../types/orientation';
+
 export interface TrustedVideoChannel {
   id: string;
   name: string;
@@ -54,7 +57,7 @@ export const TRUSTED_VIDEO_CHANNELS: TrustedVideoChannel[] = [
   },
 ];
 
-export const CAREER_VIDEO_RESOURCES: Record<string, CareerVideoResource> = {
+const BASE_CAREER_VIDEO_RESOURCES: Record<string, CareerVideoResource> = {
   // Santé et social
   infirmier: {
     sectorLabel: 'Santé et social',
@@ -518,6 +521,47 @@ export const CAREER_VIDEO_RESOURCES: Record<string, CareerVideoResource> = {
     ],
   },
 };
+
+const CATEGORY_TO_VIDEO_SECTOR: Record<CareerCategoryId, string> = {
+  A: 'Artisanat, technique et environnement',
+  B: 'Artisanat, technique et environnement',
+  C: 'Artisanat, technique et environnement',
+  D: 'Santé et social',
+  E: 'Santé et social',
+  F: 'Artisanat, technique et environnement',
+  G: 'Numérique, design et communication',
+  H: 'Sécurité, transport et droit',
+  I: 'Commerce, immobilier et gestion',
+  J: 'Commerce, immobilier et gestion',
+  K: 'Numérique, design et communication',
+  L: 'Commerce, immobilier et gestion',
+  M: 'Sécurité, transport et droit',
+};
+
+export const CAREER_VIDEO_RESOURCES: Record<string, CareerVideoResource> = CAREERS.reduce(
+  (acc, career) => {
+    const existing = BASE_CAREER_VIDEO_RESOURCES[career.id];
+    if (existing) {
+      acc[career.id] = existing;
+      return acc;
+    }
+
+    const cleanName = career.name.replace(/\(.*?\)/g, '').split('/')[0].trim();
+    const sectorLabel = career.categoryId
+      ? CATEGORY_TO_VIDEO_SECTOR[career.categoryId]
+      : 'Artisanat, technique et environnement';
+
+    acc[career.id] = {
+      sectorLabel,
+      queries: [
+        career.videoSearchQuery ?? `${cleanName} métier Onisep TV France`,
+        `${cleanName} : immersion et journée type Parcours Métiers France`,
+      ],
+    };
+    return acc;
+  },
+  {} as Record<string, CareerVideoResource>
+);
 
 export function getCareerVideoQueries(careerId: string): string[] {
   return CAREER_VIDEO_RESOURCES[careerId]?.queries ?? [];

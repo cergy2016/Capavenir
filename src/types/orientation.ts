@@ -39,10 +39,30 @@ export type RiasecScores = Record<RiasecFamily, number>; // 0 to 20 per family
 
 export type PathwayCategory = 'rapide' | 'formation' | 'emergent';
 
+export type CareerCategoryId =
+  | 'A'
+  | 'B'
+  | 'C'
+  | 'D'
+  | 'E'
+  | 'F'
+  | 'G'
+  | 'H'
+  | 'I'
+  | 'J'
+  | 'K'
+  | 'L'
+  | 'M';
+
+export type QualificationLevel = 'infra_bac' | 'bac' | 'bac_2_3' | 'bac_5_plus';
+export type SectorType = 'public' | 'prive' | 'mixte';
+
 export interface Career {
   id: string;
   name: string;
   sector: string;
+  categoryId?: CareerCategoryId;
+  category?: string;
   riasecCodes: [RiasecFamily, RiasecFamily, RiasecFamily?];
   pathwayCategory: PathwayCategory;
   shortTagline: string;
@@ -50,13 +70,41 @@ export interface Career {
   formationsFrance: string[];
   studyLevel: 'court' | 'intermediaire' | 'long';
   studyLevelLabel: string;
+  qualificationLevel?: QualificationLevel;
+  accessibleAfter3e?: boolean;
+  sectorType?: SectorType;
+  regulatedProfession?: boolean;
+  concoursRequired?: boolean;
   salaryRange: {
     minNet: number;
     maxNet: number;
     label: string;
   };
+  grossSalary?: {
+    beginner: string;
+    experienced: string;
+    notes: string;
+  };
   outlook: string;
   alternatives: string[];
+  requiredSkills?: string[];
+  personalQualities?: string[];
+  workEnvironment?: string[];
+  typicalDay?: string;
+  typicalDaySlots?: {
+    period: 'Matin' | 'Mi-journée' | 'Après-midi';
+    activity: string;
+  }[];
+  accessRequirements?: string[];
+  employment?: {
+    sectors: string[];
+    jobOpportunities: string;
+    careerProgression: string[];
+  };
+  advantages?: string[];
+  constraintsList?: string[];
+  officialResources?: { label: string; url: string }[];
+  videoSearchQuery?: string;
   constraints: {
     alternanceFriendly: boolean;
     physicalLevel: 'terrain' | 'bureau' | 'mixte';
